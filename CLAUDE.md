@@ -6,7 +6,8 @@ in their own Claude Code session and share this repository on GitHub.
 
 ## Authoritative sources (read before changing behaviour)
 1. `docs/api_contract.md`: endpoints, JSON shapes, trait IDs, the `PhotoChecker` interface. **Binding.**
-2. The Milestone 2 report: rules, certainty factors and requirements. If it disagrees with code, the report wins.
+2. `docs/milestone2_spec.md`: sanitized Milestone 2 spec (12 rules, CFs, traits, flow, implementation decisions).
+   If it disagrees with the code, the spec wins. The original PDF is gitignored (it contains a signed consent form): never commit it.
 3. `docs/architecture.md`: class responsibilities.
 
 ## Hard constraints
@@ -15,8 +16,9 @@ in their own Claude Code session and share this repository on GitHub.
 - Rules decide the species, using traits the user selects. Image processing checks **photo quality only**.
 - Forward chaining. Positive CFs combine as `CF = CF1 + CF2 * (1 - CF1)`. A rule fires at most once per session state.
 - `unknown` traits fire no rules and never count as negative evidence.
-- Decision: identified if top CF >= 0.60 **and** lead over the runner-up >= 0.15; otherwise ask a follow-up;
-  `unable_to_identify` after two inconclusive attempts.
+- Photo rules R1–R3 run first. Botanical rules R4–R10 fire from user-selected traits. R12: identified if top CF >= 0.60 **and**
+  lead >= 0.15. R11: otherwise ask a follow-up; `unable_to_identify` after 2 follow-up rounds.
+- Rules and CFs are provisional team weights (M2). Never call them expert-validated.
 - Rules and weed profiles live in `data/*.json`, not hard-coded in Python.
 - Keep it simple enough that both students can explain every line in the demo.
 - Never fabricate test results, accuracy or timings. Report only numbers produced by running the code.

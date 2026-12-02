@@ -27,3 +27,8 @@ Thumbs.db
 *consent*
 *Consent*
 private/
+
+# Original Milestone 2 submission: contains a signed consent form and contact details. Never commit.
+docs/GatorWeed_Milestone2_Submission.pdf
+docs/*Milestone2*.pdf
+docs/*Submission*.pdf

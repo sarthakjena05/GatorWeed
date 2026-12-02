@@ -7,7 +7,6 @@ from flask import Flask, jsonify, render_template
 BASE = Path(__file__).parent
 app = Flask(__name__)
 
-UNKNOWN = {"value": "unknown", "label": "Not sure"}
 
 
 @app.get("/")
@@ -19,7 +18,8 @@ def index():
 def traits():
     data = json.loads((BASE / "data" / "traits.json").read_text(encoding="utf-8"))
     for t in data["traits"]:
-        t["allowed_values"] = t["allowed_values"] + [UNKNOWN]
+        if t.get("allow_unknown", True):
+            t["allowed_values"] = t["allowed_values"] + [{"value": "unknown", "label": t.get("unknown_label", "Unknown")}]
     return jsonify(data)
 
 
