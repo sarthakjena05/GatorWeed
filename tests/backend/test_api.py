@@ -170,3 +170,81 @@ def test_unknown_route_and_method(client):
     assert client.get("/api/nope").get_json()["error"]["code"] == "not_found"
     r = client.get("/api/identify")
     assert r.status_code == 405 and r.get_json()["error"]["code"] == "method_not_allowed"
+
+
+# ---- regression tests from the PR #1 review ---------------------------------------------------
+def _two_photos():
+    return {"closeup": jpg("leaf.jpg"), "wide": jpg("patch.jpg")}
+
+
+def test_exif_style_photo_date_does_not_crash():
+    from .fakes import FakePhotoChecker
+
+    class ExifDateChecker(FakePhotoChecker):
+        def to_facts(self, result):
+            facts = super().to_facts(result)
+            facts[f"{result.role}_date"] = "2026:07:15 10:00:00"      # raw EXIF DateTimeOriginal format
+            return facts
+
+    c = create_app(photo_checker=ExifDateChecker(), secret_key="t").test_client()
+    r = c.post("/api/photos/validate", data=_two_photos(), content_type="multipart/form-data")
+    assert r.status_code == 200
+    assert r.get_json()["season"] == {"value": "summer", "source": "photo_date", "date": "2026-07-15"}
+
+
+def test_garbage_photo_date_falls_back_to_clock():
+    from .fakes import FakePhotoChecker
+
+    class BadDateChecker(FakePhotoChecker):
+        def to_facts(self, result):
+            return {**super().to_facts(result), f"{result.role}_date": "not a date"}
+
+    c = create_app(photo_checker=BadDateChecker(), today=lambda: __import__("datetime").date(2026, 12, 2),
+                   secret_key="t").test_client()
+    body = c.post("/api/photos/validate", data=_two_photos(), content_type="multipart/form-data").get_json()
+    assert body["season"]["source"] == "system_clock"
+
+
+def test_uploaded_photo_counts_as_present_even_if_checker_omits_key():
+    from .fakes import FakePhotoChecker
+
+    class NoPresentKey(FakePhotoChecker):
+        def to_facts(self, result):
+            facts = super().to_facts(result)
+            facts.pop(f"{result.role}_present")
+            return facts
+
+    c = create_app(photo_checker=NoPresentKey(), secret_key="t").test_client()
+    body = c.post("/api/photos/validate", data=_two_photos(), content_type="multipart/form-data").get_json()
+    assert body["photos_valid"] is True
+
+
+def test_invalid_whole_patch_answer_keeps_previous_photos(client):
+    upload(client)
+    assert upload(client, wide_photo_shows_whole_patch="maybe").status_code == 400
+    r = identify(client, {"stem_shape": "square", "underground_parts": "white_segmented_tubers"}).get_json()
+    assert r["status"] == "identified"
+
+
+@pytest.mark.parametrize("bad", [None, 1, 1.5, True, [], ["round"], {}, "", "ROUND", "round "])
+def test_fuzzed_trait_values_never_500(client, bad):
+    for r in (client.post("/api/identify", json={"traits": {"leaf_type": bad}}),
+              client.post("/api/followup", json={"trait": bad, "value": bad}),
+              client.post("/api/identify", json=bad)):
+        assert r.status_code < 500
+
+
+def test_secret_key_not_hardcoded_and_cookie_flags():
+    a, b = create_app(), create_app()
+    assert a.secret_key != b.secret_key and len(a.secret_key) >= 32
+    assert a.config["SESSION_COOKIE_HTTPONLY"] and a.config["SESSION_COOKIE_SAMESITE"] == "Lax"
+
+
+def test_session_store_is_bounded(kb, engine):
+    from gatorweed.session import SessionStore
+    store = SessionStore(kb, engine)
+    first, _ = store.get(None)
+    for _ in range(SessionStore.MAX_SESSIONS + 10):
+        store.get(None)
+    assert len(store) == SessionStore.MAX_SESSIONS
+    assert store.get(first)[0] != first                 # oldest session was evicted -> new id issued

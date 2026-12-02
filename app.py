@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import datetime
+import os
+import secrets
 from pathlib import Path
 
 from flask import Flask, jsonify, render_template, request, session
@@ -23,7 +25,10 @@ def error(status: int, code: str, message: str, details: dict | None = None):
 def create_app(photo_checker=None, data_dir=None, today=datetime.date.today, secret_key=None) -> Flask:
     app = Flask(__name__)
     app.config["MAX_CONTENT_LENGTH"] = 10 * 1024 * 1024
-    app.secret_key = secret_key or "gatorweed-dev-only-secret"   # local class prototype; no accounts or private data
+    # Signs the session cookie. Random per process unless GATORWEED_SECRET_KEY is set; sessions are in memory
+    # anyway, so a restart loses nothing extra.
+    app.secret_key = secret_key or os.environ.get("GATORWEED_SECRET_KEY") or secrets.token_hex(32)
+    app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax")
 
     kb = KnowledgeBase(data_dir or Path(__file__).parent / "data").load()
     engine = InferenceEngine(kb)
@@ -133,4 +138,5 @@ def create_app(photo_checker=None, data_dir=None, today=datetime.date.today, sec
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # Debugger off by default (it allows code execution). Enable locally with GATORWEED_DEBUG=1.
+    app.run(host="127.0.0.1", port=5000, debug=os.environ.get("GATORWEED_DEBUG") == "1")

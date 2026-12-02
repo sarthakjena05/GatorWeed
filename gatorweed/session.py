@@ -15,6 +15,18 @@ UNABLE_MESSAGE = ("Unable to identify from the available evidence. Please contac
                   "office (https://ifas.ufl.edu) for help.")
 
 
+def parse_photo_date(value) -> datetime.date | None:
+    """Accept ISO dates ("2026-07-15"), raw EXIF dates ("2026:07:15 10:00:00") or date objects. Otherwise None."""
+    if isinstance(value, datetime.date):
+        return value
+    if not value or not isinstance(value, str):
+        return None
+    try:
+        return datetime.date.fromisoformat(value[:10].replace(":", "-"))
+    except ValueError:
+        return None
+
+
 class Session:
     def __init__(self, kb: KnowledgeBase, engine: InferenceEngine, today=datetime.date.today):
         self.kb, self.engine, self.today = kb, engine, today
@@ -31,6 +43,9 @@ class Session:
     # ------------------------------------------------------------ inputs
     def add_photos(self, results: dict[str, dict | None], facts: dict[str, dict], whole_patch: str | None = None) -> dict:
         """Store photo-check results and facts (from PhotoChecker.to_facts) for each role, then run R1-R3."""
+        if whole_patch is not None:                  # validate before touching the stored state
+            self.kb.validate_trait(WHOLE_PATCH, whole_patch)
+            self.whole_patch_answer = whole_patch
         self.photo_results, self.photo_facts = {}, {}
         for role in ROLES:
             if results.get(role) is None:
@@ -38,10 +53,8 @@ class Session:
                 self.photo_facts[f"{role}_present"] = False
             else:
                 self.photo_results[role] = {"present": True, **results[role]}
-                self.photo_facts.update(facts[role])
-        if whole_patch is not None:
-            self.kb.validate_trait(WHOLE_PATCH, whole_patch)
-            self.whole_patch_answer = whole_patch
+                self.photo_facts.update(facts.get(role) or {})
+                self.photo_facts[f"{role}_present"] = True   # it was uploaded, whatever the checker reported
         ev = self.engine.run(self.build_facts(), photo_only=True)
         return {"photos_valid": ev.photos_ok, "photo_requests": ev.photo_requests,
                 "photos": self.photo_results, "season": self.season()}
@@ -69,9 +82,9 @@ class Session:
     def season(self) -> dict:
         """Season from the close-up's photo date, else the wide photo's, else the system clock (M2 section 1.3)."""
         for role in ROLES:
-            d = self.photo_facts.get(f"{role}_date")
-            if d:
-                date, source = datetime.date.fromisoformat(str(d)[:10]), "photo_date"
+            date = parse_photo_date(self.photo_facts.get(f"{role}_date"))
+            if date is not None:
+                source = "photo_date"
                 break
         else:
             date, source = self.today(), "system_clock"
@@ -165,9 +178,11 @@ class Session:
 class SessionStore:
     """In-memory map: session id -> Session. Thread-safe enough for the Flask development server."""
 
+    MAX_SESSIONS = 500                     # oldest sessions are dropped beyond this (memory bound)
+
     def __init__(self, kb: KnowledgeBase, engine: InferenceEngine, today=datetime.date.today):
         self.kb, self.engine, self.today = kb, engine, today
-        self._sessions: dict[str, Session] = {}
+        self._sessions: dict[str, Session] = {}   # insertion-ordered: oldest first
         self._lock = threading.Lock()
 
     def get(self, sid: str | None) -> tuple[str, Session]:
@@ -175,6 +190,10 @@ class SessionStore:
             if not sid or sid not in self._sessions:
                 sid = secrets.token_urlsafe(16)
                 self._sessions[sid] = Session(self.kb, self.engine, self.today)
+                while len(self._sessions) > self.MAX_SESSIONS:
+                    self._sessions.pop(next(iter(self._sessions)))
+            else:
+                self._sessions[sid] = self._sessions.pop(sid)   # mark as most recently used
             return sid, self._sessions[sid]
 
     def reset(self, sid: str | None) -> None:
