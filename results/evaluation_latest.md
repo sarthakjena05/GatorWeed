@@ -1,6 +1,6 @@
-# GatorWeed evaluation (2026-12-02T17:55:56)
+# GatorWeed evaluation (2026-12-02T17:56:53)
 
-Commit `254a3d7+uncommitted`, Python 3.12.10, Windows-11-10.0.26300-SP0. Each scenario was repeated 50 times; times are wall-clock per full scenario.
+Commit `0494990`, Python 3.12.10, Windows-11-10.0.26300-SP0. Each scenario was repeated 50 times; times are wall-clock per full scenario.
 
 ## Part A: rule-engine scenarios (photo stage uses injected facts, no image processing)
 
@@ -8,29 +8,29 @@ Commit `254a3d7+uncommitted`, Python 3.12.10, Windows-11-10.0.26300-SP0. Each sc
 
 | ID | Category | Scenario | Expected | Actual | Rules fired | Top CFs | Follow-ups | Median ms | Pass |
 |----|----------|----------|----------|--------|-------------|---------|-----------|-----------|------|
-| S1 | species | Crabgrass from checklist (R4) | identified / crabgrass | identified / crabgrass | R4 -> R12 | crabgrass 0.950, dollarweed 0.000 | - | 0.054 | PASS |
-| S2 | species | Dollarweed: checklist + leaf-stalk follow-up (R6) | identified / dollarweed | identified / dollarweed | R6 -> R12 | dollarweed 0.950, florida_betony 0.000 | leaf_stalk_attachment | 0.114 | PASS |
-| S3 | species | Florida betony from checklist (R8) | identified / florida_betony | identified / florida_betony | R8 -> R12 | florida_betony 0.800, dollarweed 0.000 | - | 0.047 | PASS |
-| S4 | species | Chamberbitter: checklist + seed-capsule follow-up (R10) | identified / chamberbitter | identified / chamberbitter | R10 -> R12 | chamberbitter 0.950, dollarweed 0.000 | seed_capsules_under_branch | 0.102 | PASS |
-| S5 | species | Florida betony via tuber follow-up (R9) | identified / florida_betony | identified / florida_betony | R9 -> R12 | florida_betony 0.900, dollarweed 0.000 | underground_parts | 0.106 | PASS |
-| S6 | species | Dollarweed via R7 after the leaf-stalk answer is unknown | identified / dollarweed | identified / dollarweed | R7 -> R12 | dollarweed 0.750, florida_betony 0.000 | leaf_stalk_attachment, site_moisture | 0.241 | PASS |
-| S7 | species | Crabgrass in summer from R5 alone (season from date) | identified / crabgrass | identified / crabgrass | R5 -> R12 | crabgrass 0.700, dollarweed 0.000 | - | 0.051 | PASS |
-| M1 | multiple_rules | Florida betony R8 + R9 combined | identified / florida_betony | identified / florida_betony | R8, R9 -> R12 | florida_betony 0.980, dollarweed 0.000 | - | 0.070 | PASS |
-| M2 | multiple_rules | Dollarweed R6 + R7 combined | identified / dollarweed | identified / dollarweed | R6, R7 -> R12 | dollarweed 0.988, florida_betony 0.000 | - | 0.059 | PASS |
-| M3 | multiple_rules | Crabgrass R4 + R5 combined in summer | identified / crabgrass | identified / crabgrass | R4, R5 -> R12 | crabgrass 0.985, dollarweed 0.000 | - | 0.053 | PASS |
-| U1 | unknown | Betony with extra unknown traits (unknown is not negative evidence) | identified / florida_betony | identified / florida_betony | R8 -> R12 | florida_betony 0.800, dollarweed 0.000 | - | 0.052 | PASS |
-| U2 | unknown | Everything unknown | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | leaf_type | 0.100 | PASS |
-| C1 | conflict | Crabgrass R4 (0.95) vs betony R9 (0.90): lead 0.05, unresolved | unable_to_identify | unable_to_identify | R4, R9 -> R11 | crabgrass 0.950, florida_betony 0.900 | leaf_arrangement | 0.127 | PASS |
-| C2 | separation | Betony R8 (0.80) vs crabgrass R5 (0.70): lead 0.10 < 0.15 | unable_to_identify | unable_to_identify | R5, R8 -> R11 | florida_betony 0.800, crabgrass 0.700 | seedhead, underground_parts | 0.198 | PASS |
-| C3 | separation | Crabgrass R4 (0.95) vs betony R8 (0.80): lead exactly 0.15 -> identified | identified / crabgrass | identified / crabgrass | R4, R8 -> R12 | crabgrass 0.950, florida_betony 0.800 | - | 0.058 | PASS |
-| L1 | low_confidence | No rule fires and no useful question remains | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | - | 0.045 | PASS |
-| F1 | followup | Two follow-ups answered unknown -> unable after 2 attempts | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | underground_parts, leaf_arrangement | 0.141 | PASS |
-| F2 | followup | leaf_type unknown: system asks leaf_type, then leaf-stalk attachment | identified / dollarweed | identified / dollarweed | R6 -> R12 | dollarweed 0.950, florida_betony 0.000 | leaf_type, leaf_stalk_attachment | 0.152 | PASS |
+| S1 | species | Crabgrass from checklist (R4) | identified / crabgrass | identified / crabgrass | R4 -> R12 | crabgrass 0.950, dollarweed 0.000 | - | 0.045 | PASS |
+| S2 | species | Dollarweed: checklist + leaf-stalk follow-up (R6) | identified / dollarweed | identified / dollarweed | R6 -> R12 | dollarweed 0.950, florida_betony 0.000 | leaf_stalk_attachment | 0.102 | PASS |
+| S3 | species | Florida betony from checklist (R8) | identified / florida_betony | identified / florida_betony | R8 -> R12 | florida_betony 0.800, dollarweed 0.000 | - | 0.044 | PASS |
+| S4 | species | Chamberbitter: checklist + seed-capsule follow-up (R10) | identified / chamberbitter | identified / chamberbitter | R10 -> R12 | chamberbitter 0.950, dollarweed 0.000 | seed_capsules_under_branch | 0.097 | PASS |
+| S5 | species | Florida betony via tuber follow-up (R9) | identified / florida_betony | identified / florida_betony | R9 -> R12 | florida_betony 0.900, dollarweed 0.000 | underground_parts | 0.095 | PASS |
+| S6 | species | Dollarweed via R7 after the leaf-stalk answer is unknown | identified / dollarweed | identified / dollarweed | R7 -> R12 | dollarweed 0.750, florida_betony 0.000 | leaf_stalk_attachment, site_moisture | 0.152 | PASS |
+| S7 | species | Crabgrass in summer from R5 alone (season from date) | identified / crabgrass | identified / crabgrass | R5 -> R12 | crabgrass 0.700, dollarweed 0.000 | - | 0.044 | PASS |
+| M1 | multiple_rules | Florida betony R8 + R9 combined | identified / florida_betony | identified / florida_betony | R8, R9 -> R12 | florida_betony 0.980, dollarweed 0.000 | - | 0.051 | PASS |
+| M2 | multiple_rules | Dollarweed R6 + R7 combined | identified / dollarweed | identified / dollarweed | R6, R7 -> R12 | dollarweed 0.988, florida_betony 0.000 | - | 0.053 | PASS |
+| M3 | multiple_rules | Crabgrass R4 + R5 combined in summer | identified / crabgrass | identified / crabgrass | R4, R5 -> R12 | crabgrass 0.985, dollarweed 0.000 | - | 0.050 | PASS |
+| U1 | unknown | Betony with extra unknown traits (unknown is not negative evidence) | identified / florida_betony | identified / florida_betony | R8 -> R12 | florida_betony 0.800, dollarweed 0.000 | - | 0.048 | PASS |
+| U2 | unknown | Everything unknown | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | leaf_type | 0.096 | PASS |
+| C1 | conflict | Crabgrass R4 (0.95) vs betony R9 (0.90): lead 0.05, unresolved | unable_to_identify | unable_to_identify | R4, R9 -> R11 | crabgrass 0.950, florida_betony 0.900 | leaf_arrangement | 0.121 | PASS |
+| C2 | separation | Betony R8 (0.80) vs crabgrass R5 (0.70): lead 0.10 < 0.15 | unable_to_identify | unable_to_identify | R5, R8 -> R11 | florida_betony 0.800, crabgrass 0.700 | seedhead, underground_parts | 0.186 | PASS |
+| C3 | separation | Crabgrass R4 (0.95) vs betony R8 (0.80): lead exactly 0.15 -> identified | identified / crabgrass | identified / crabgrass | R4, R8 -> R12 | crabgrass 0.950, florida_betony 0.800 | - | 0.052 | PASS |
+| L1 | low_confidence | No rule fires and no useful question remains | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | - | 0.043 | PASS |
+| F1 | followup | Two follow-ups answered unknown -> unable after 2 attempts | unable_to_identify | unable_to_identify | - -> R11 | dollarweed 0.000, florida_betony 0.000 | underground_parts, leaf_arrangement | 0.133 | PASS |
+| F2 | followup | leaf_type unknown: system asks leaf_type, then leaf-stalk attachment | identified / dollarweed | identified / dollarweed | R6 -> R12 | dollarweed 0.950, florida_betony 0.000 | leaf_type, leaf_stalk_attachment | 0.145 | PASS |
 | P1 | photo | Blurry close-up -> R1 | photo_retake | photo_retake | R1 | - | - | 0.020 | PASS |
-| P2 | photo | Close-up under 640 px -> R1 | photo_retake | photo_retake | R1 | - | - | 0.020 | PASS |
-| P3 | photo | Wide photo missing -> R2 | photo_retake | photo_retake | R2 | - | - | 0.020 | PASS |
-| P4 | photo | User says wide photo does not show whole patch -> R2 | photo_retake | photo_retake | R2 | - | - | 0.021 | PASS |
-| P5 | photo | Dark wide photo -> R3 | photo_retake | photo_retake | R3 | - | - | 0.021 | PASS |
+| P2 | photo | Close-up under 640 px -> R1 | photo_retake | photo_retake | R1 | - | - | 0.019 | PASS |
+| P3 | photo | Wide photo missing -> R2 | photo_retake | photo_retake | R2 | - | - | 0.019 | PASS |
+| P4 | photo | User says wide photo does not show whole patch -> R2 | photo_retake | photo_retake | R2 | - | - | 0.020 | PASS |
+| P5 | photo | Dark wide photo -> R3 | photo_retake | photo_retake | R3 | - | - | 0.018 | PASS |
 
 ## Part B: end-to-end with the real PhotoChecker
 
