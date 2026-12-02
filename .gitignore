@@ -32,3 +32,6 @@ private/
 docs/GatorWeed_Milestone2_Submission.pdf
 docs/*Milestone2*.pdf
 docs/*Submission*.pdf
+
+# Timestamped evaluation runs (evaluation_latest.* is committed)
+results/evaluation_2*
