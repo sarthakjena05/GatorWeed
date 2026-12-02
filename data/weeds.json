@@ -1,0 +1,28 @@
+{
+  "weeds": [
+    {"id": "dollarweed", "common_name": "Dollarweed", "scientific_name": "Hydrocotyle spp.",
+     "type_season": "Perennial broadleaf; warm season, favors wet or over-irrigated lawns",
+     "key_traits": "Round, glossy, coin-like leaf with scalloped edge; leaf stalk attaches at the center of the leaf (umbrella-like)",
+     "growth_habit": "Low, creeping stems that root at nodes; dense patches in moist areas",
+     "images": [{"src": "/static/images/dollarweed/closeup.jpg", "alt": "Dollarweed close-up", "credit": ""},
+                {"src": "/static/images/dollarweed/wide.jpg", "alt": "Dollarweed patch in turf", "credit": ""}]},
+    {"id": "florida_betony", "common_name": "Florida betony", "scientific_name": "Stachys floridana",
+     "type_season": "Perennial broadleaf; active fall to spring (cool season)",
+     "key_traits": "Square stem; opposite leaves with toothed edges; white segmented tubers when pulled",
+     "growth_habit": "Upright to spreading shoots coming up through turf in patches",
+     "images": [{"src": "/static/images/florida_betony/closeup.jpg", "alt": "Florida betony close-up", "credit": ""},
+                {"src": "/static/images/florida_betony/wide.jpg", "alt": "Florida betony patch in turf", "credit": ""}]},
+    {"id": "chamberbitter", "common_name": "Chamberbitter", "scientific_name": "Phyllanthus urinaria",
+     "type_season": "Summer annual broadleaf",
+     "key_traits": "Small oblong leaflets in two neat rows along a branch; tiny round seed capsules under the branch",
+     "growth_habit": "Upright, branching plants standing above the turf",
+     "images": [{"src": "/static/images/chamberbitter/closeup.jpg", "alt": "Chamberbitter close-up", "credit": ""},
+                {"src": "/static/images/chamberbitter/wide.jpg", "alt": "Chamberbitter in turf", "credit": ""}]},
+    {"id": "crabgrass", "common_name": "Crabgrass", "scientific_name": "Digitaria spp.",
+     "type_season": "Summer annual grass",
+     "key_traits": "Flat, light-green grass blades, often hairy; seedhead of several finger-like spikes from the stem tip",
+     "growth_habit": "Low, spreading clumps; stems spread outward and root at nodes",
+     "images": [{"src": "/static/images/crabgrass/closeup.jpg", "alt": "Crabgrass close-up", "credit": ""},
+                {"src": "/static/images/crabgrass/wide.jpg", "alt": "Crabgrass clump in turf", "credit": ""}]}
+  ]
+}
