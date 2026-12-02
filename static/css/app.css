@@ -243,6 +243,11 @@ main { max-width: 1040px; margin: 0 auto; padding: 1rem; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: #e0e6e2; }
 .dot.used { background: var(--green-500); }
 .dot.current { background: var(--blue); box-shadow: 0 0 0 3px #d6e4ff; }
+.hint { margin: .2rem 0 .8rem; display: grid; grid-template-columns: 1fr; gap: .5rem; align-items: center; }
+@media (min-width: 640px) { .hint { grid-template-columns: 220px 1fr; } }
+.hint img, .hint .placeholder-svg { width: 100%; max-width: 220px; height: 150px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.hint figcaption { font-size: .9rem; }
+.hint .credit { display: block; font-size: .7rem; color: var(--muted); margin-top: .2rem; }
 .reason { background: #f1f6ff; border-radius: 10px; padding: .5rem .75rem; }
 
 /* comparison gallery: user's photo vs reference */

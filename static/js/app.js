@@ -18,6 +18,16 @@
   const MAX_BYTES = 10 * 1024 * 1024;
   const EXTENSION_URL = "https://sfyl.ifas.ufl.edu/find-your-local-office/";
 
+  // Reference photos shown with a follow-up question ("what to look for"): rule -> media (M2 section 2.3).
+  const HINTS = {
+    leaf_stalk_attachment: { src: "/static/media/hints/leaf_stalk_attachment.jpg",
+      caption: "Umbrella-like: the stalk joins the middle of the leaf." },
+    underground_parts: { src: "/static/media/hints/underground_parts.jpg",
+      caption: "Florida betony tuber: white and segmented, like a rattlesnake rattle." },
+    seed_capsules_under_branch: { src: "/static/images/chamberbitter/closeup.jpg",
+      caption: "Chamberbitter: tiny round capsules in a row under the branch." },
+  };
+
   // Short names for traits and photo facts, used in the "Why?" panel.
   const FACT_NAMES = {
     leaf_type: "Leaf type", seedhead: "Seedhead", growth_habit: "Growth habit", leaf_edge: "Leaf edge",
@@ -135,11 +145,20 @@
       </label>`).join("");
   }
 
+  function hintFigure(traitId) {
+    const h = HINTS[traitId];
+    if (!h) return "";
+    return `<figure class="hint">${imageWithFallback(h.src, h.caption, "")}
+      <figcaption><strong>What to look for:</strong> ${esc(h.caption)}
+        <span class="credit">${esc(creditFor({ src: h.src, credit: "" }))}</span></figcaption></figure>`;
+  }
+
   function traitCard(trait, extra = "") {
     return `
       <fieldset class="trait-card" data-trait-card="${esc(trait.id)}">
         <legend>${esc(trait.question)}</legend>
         <p class="muted small">${esc(trait.help || "")}${extra}</p>
+        ${hintFigure(trait.id)}
         <div class="options" data-trait="${esc(trait.id)}">${optionTiles(trait, state.answers[trait.id])}</div>
       </fieldset>`;
   }
@@ -394,7 +413,7 @@
 
   function creditFor(img) {
     if (img.credit) return img.credit;
-    const key = img.src.replace(/^\/static\/images\//, "");
+    const key = img.src.replace(/^\/static\/(images\/)?/, "");   // "dollarweed/closeup.jpg" or "media/hints/x.jpg"
     return state.credits[key] || "";
   }
 
@@ -444,6 +463,7 @@
           <fieldset class="trait-card">
             <legend>${esc(f.question)}</legend>
             <p class="muted small">${esc(f.help || "")}</p>
+            ${hintFigure(f.trait)}
             <div class="options" data-followup="${esc(f.trait)}">${optionTiles({ ...trait, allowed_values: f.allowed_values }, null, "followup")}</div>
           </fieldset>
           <div class="actions">
