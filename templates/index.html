@@ -1,5 +1,160 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>GatorWeed</title></head>
-<body><h1>GatorWeed</h1><p>Frontend placeholder: implemented on feature/multimedia-ui.</p></body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b5e20">
+  <title>GatorWeed: Gainesville lawn weed identifier</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/favicon.svg') }}" alt="" width="36" height="36">
+      <div>
+        <h1>GatorWeed</h1>
+        <p class="tagline">Expert system for four Gainesville lawn weeds</p>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab is-active" data-view="identify" type="button">Identify</button>
+      <button class="tab" data-view="library" type="button">Weed guide</button>
+      <button class="tab" data-view="about" type="button">How it works</button>
+    </nav>
+  </header>
+
+  <div id="banner" class="banner" role="alert" hidden></div>
+
+  <main>
+    <!-- ======================================================= IDENTIFY -->
+    <section id="view-identify" class="view">
+      <ol class="stepper" aria-label="Progress">
+        <li data-step="photos" class="is-current"><span>1</span> Photos</li>
+        <li data-step="traits"><span>2</span> Traits</li>
+        <li data-step="result"><span>3</span> Result</li>
+      </ol>
+
+      <!-- Step 1: photos (module M2, rules R1-R3) -->
+      <section id="step-photos" class="step card" aria-labelledby="photos-title">
+        <h2 id="photos-title">Step 1 · Take two photos</h2>
+        <p class="muted">GatorWeed checks each photo's <strong>quality</strong> (size, sharpness, lighting) before it uses
+          your answers. It does not guess the weed from the picture: the rules decide that from the traits you pick.</p>
+
+        <div class="upload-grid">
+          <div class="upload" data-role="closeup">
+            <h3>Close-up <span class="req">required</span></h3>
+            <p class="muted small">One leaf and its stem, 15–30 cm away, in focus.</p>
+            <label class="dropzone" tabindex="0">
+              <input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-role="closeup">
+              <img class="preview" alt="Your close-up photo" hidden>
+              <span class="dz-text"><strong>Choose or drop a photo</strong><br><span class="small">JPEG, PNG or WebP · max 10 MB</span></span>
+            </label>
+            <div class="photo-report" data-report="closeup"></div>
+          </div>
+
+          <div class="upload" data-role="wide">
+            <h3>Wide photo <span class="req">required</span></h3>
+            <p class="muted small">Standing up, showing the whole patch in the lawn.</p>
+            <label class="dropzone" tabindex="0">
+              <input type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" data-role="wide">
+              <img class="preview" alt="Your wide photo" hidden>
+              <span class="dz-text"><strong>Choose or drop a photo</strong><br><span class="small">JPEG, PNG or WebP · max 10 MB</span></span>
+            </label>
+            <div class="photo-report" data-report="wide"></div>
+          </div>
+        </div>
+
+        <fieldset class="trait-card" id="whole-patch">
+          <legend>Does the wide photo show the whole patch?</legend>
+          <p class="muted small" id="whole-patch-help"></p>
+          <div class="options" data-trait="wide_photo_shows_whole_patch"></div>
+        </fieldset>
+
+        <div id="photo-requests" class="requests" aria-live="polite"></div>
+        <div id="season-note" class="season-note" hidden></div>
+
+        <div class="actions">
+          <button id="btn-check" class="btn primary" type="button">Check photo quality</button>
+          <button id="btn-to-traits" class="btn" type="button" disabled>Continue to traits →</button>
+        </div>
+      </section>
+
+      <!-- Step 2: trait checklist (picture icons) -->
+      <section id="step-traits" class="step card" aria-labelledby="traits-title" hidden>
+        <div class="traits-layout">
+          <aside class="my-photos" aria-label="Your photos">
+            <h3>Your photos</h3>
+            <figure><img data-mine="closeup" alt="Your close-up photo"><figcaption>Close-up</figcaption></figure>
+            <figure><img data-mine="wide" alt="Your wide photo"><figcaption>Wide</figcaption></figure>
+            <p class="muted small">Compare these with each picture choice.</p>
+          </aside>
+          <div>
+            <h2 id="traits-title">Step 2 · Tap what you see</h2>
+            <p class="muted">Pick the picture that matches your plant. If you cannot tell, leave it on
+              <strong>Unknown</strong>: an unknown answer never counts against a weed.</p>
+            <p class="progress-text" id="trait-progress"></p>
+            <div id="checklist"></div>
+
+            <details class="advanced" id="advanced">
+              <summary>Extra details (optional): leaf stalk, site moisture, roots, seed capsules</summary>
+              <p class="muted small">GatorWeed asks these itself when it needs them, but you can answer them now.</p>
+              <div id="advanced-list"></div>
+            </details>
+
+            <div class="actions">
+              <button class="btn" type="button" data-goto="photos">← Back to photos</button>
+              <button id="btn-identify" class="btn primary" type="button">Identify the weed</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3: follow-up question or result -->
+      <section id="step-result" class="step" aria-live="polite" hidden></section>
+    </section>
+
+    <!-- ======================================================= LIBRARY -->
+    <section id="view-library" class="view" hidden>
+      <div class="card">
+        <h2>Weed guide</h2>
+        <p class="muted">The four weeds GatorWeed knows, with reference photos and the rules that identify each one.
+          Descriptions are the team's draft from UF/IFAS extension material.</p>
+      </div>
+      <div id="library" class="library"></div>
+    </section>
+
+    <!-- ======================================================= ABOUT -->
+    <section id="view-about" class="view" hidden>
+      <div class="card prose">
+        <h2>How GatorWeed decides</h2>
+        <ol class="flow">
+          <li><strong>Photo checks (R1–R3).</strong> OpenCV and Pillow measure each photo's size, sharpness
+            (variance of the Laplacian) and brightness. A missing, blurry, too-small or badly lit photo makes a rule fire
+            and the app asks for a retake, with an illustrated tip.</li>
+          <li><strong>Your answers become facts.</strong> Each picture you tap is one fact (for example the umbrella-leaf
+            picture means <em>leaf stalk = center</em>). The season comes from the photo's date.</li>
+          <li><strong>Forward chaining (R4–R10).</strong> Every identification rule whose conditions all hold fires once
+            and adds its certainty factor (CF). Two rules for the same weed combine as
+            <code>CF = CF1 + CF2 × (1 − CF1)</code>.</li>
+          <li><strong>Decision (R11 / R12).</strong> If the top CF is at least 0.60 and leads the runner-up by at least
+            0.15, GatorWeed reports the weed (R12). Otherwise it asks the one question that could complete a rule (R11),
+            up to two times, and then refers you to UF/IFAS Extension.</li>
+        </ol>
+        <p class="muted small">The CFs and thresholds are provisional team weights from Milestone 2, to be reviewed with the
+          domain experts. They are not expert-validated.</p>
+        <p class="muted small">Every result screen has a <strong>Why?</strong> panel listing the exact rules that fired,
+          the facts they used and how the CFs combined.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>GatorWeed · UF CIS4930 Fall 2026 · prototype for Milestone 3</span>
+    <button id="btn-reset" class="btn small ghost" type="button">Start over</button>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/icons.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
 </html>

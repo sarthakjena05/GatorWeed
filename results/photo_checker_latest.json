@@ -1,0 +1,1056 @@
+{
+ "meta": {
+  "generated": "2026-12-02T18:47:08",
+  "python": "3.12.6",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "repeats": 5,
+  "thresholds": {
+   "min_short_side": 640,
+   "min_laplacian_variance": 100.0,
+   "brightness": [
+    40.0,
+    220.0
+   ]
+  },
+  "timing_ms": {
+   "median": 31.0,
+   "max": 42.6
+  }
+ },
+ "summary": {
+  "original": {
+   "correct": 8,
+   "total": 8
+  },
+  "blur_r3": {
+   "correct": 8,
+   "total": 8
+  },
+  "blur_r6": {
+   "correct": 8,
+   "total": 8
+  },
+  "dark_x0.2": {
+   "correct": 8,
+   "total": 8
+  },
+  "bright_x3": {
+   "correct": 3,
+   "total": 8
+  },
+  "small_1/3": {
+   "correct": 8,
+   "total": 8
+  }
+ },
+ "rows": [
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1071,
+    "short_side": 1071,
+    "laplacian_variance": 182.9,
+    "mean_brightness": 113.8
+   },
+   "correct": true,
+   "median_ms": 32.4
+  },
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1071,
+    "short_side": 1071,
+    "laplacian_variance": 6.5,
+    "mean_brightness": 113.8
+   },
+   "correct": true,
+   "median_ms": 30.0
+  },
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1071,
+    "short_side": 1071,
+    "laplacian_variance": 3.0,
+    "mean_brightness": 113.8
+   },
+   "correct": true,
+   "median_ms": 28.6
+  },
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1071,
+    "short_side": 1071,
+    "laplacian_variance": 8.5,
+    "mean_brightness": 22.3
+   },
+   "correct": true,
+   "median_ms": 31.4
+  },
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1071,
+    "short_side": 1071,
+    "laplacian_variance": 207.8,
+    "mean_brightness": 211.8
+   },
+   "correct": false,
+   "median_ms": 29.8
+  },
+  {
+   "photo": "chamberbitter/closeup.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 357,
+    "short_side": 357,
+    "laplacian_variance": 31.5,
+    "mean_brightness": 113.8
+   },
+   "correct": true,
+   "median_ms": 8.7
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1534,
+    "height": 1600,
+    "short_side": 1534,
+    "laplacian_variance": 944.2,
+    "mean_brightness": 124.7
+   },
+   "correct": true,
+   "median_ms": 42.6
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1534,
+    "height": 1600,
+    "short_side": 1534,
+    "laplacian_variance": 52.1,
+    "mean_brightness": 124.7
+   },
+   "correct": true,
+   "median_ms": 37.0
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1534,
+    "height": 1600,
+    "short_side": 1534,
+    "laplacian_variance": 10.6,
+    "mean_brightness": 124.7
+   },
+   "correct": true,
+   "median_ms": 36.7
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1534,
+    "height": 1600,
+    "short_side": 1534,
+    "laplacian_variance": 39.8,
+    "mean_brightness": 24.5
+   },
+   "correct": true,
+   "median_ms": 36.4
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1534,
+    "height": 1600,
+    "short_side": 1534,
+    "laplacian_variance": 848.8,
+    "mean_brightness": 219.5
+   },
+   "correct": false,
+   "median_ms": 41.8
+  },
+  {
+   "photo": "chamberbitter/wide.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 511,
+    "height": 533,
+    "short_side": 511,
+    "laplacian_variance": 326.7,
+    "mean_brightness": 124.7
+   },
+   "correct": true,
+   "median_ms": 9.0
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1000,
+    "height": 750,
+    "short_side": 750,
+    "laplacian_variance": 101.3,
+    "mean_brightness": 121.9
+   },
+   "correct": true,
+   "median_ms": 16.7
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1000,
+    "height": 750,
+    "short_side": 750,
+    "laplacian_variance": 4.4,
+    "mean_brightness": 122.0
+   },
+   "correct": true,
+   "median_ms": 16.4
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1000,
+    "height": 750,
+    "short_side": 750,
+    "laplacian_variance": 2.6,
+    "mean_brightness": 122.0
+   },
+   "correct": true,
+   "median_ms": 16.0
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1000,
+    "height": 750,
+    "short_side": 750,
+    "laplacian_variance": 4.8,
+    "mean_brightness": 24.0
+   },
+   "correct": true,
+   "median_ms": 15.8
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1000,
+    "height": 750,
+    "short_side": 750,
+    "laplacian_variance": 43.0,
+    "mean_brightness": 241.4
+   },
+   "correct": true,
+   "median_ms": 16.5
+  },
+  {
+   "photo": "crabgrass/closeup.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 333,
+    "height": 250,
+    "short_side": 250,
+    "laplacian_variance": 18.2,
+    "mean_brightness": 121.9
+   },
+   "correct": true,
+   "median_ms": 6.7
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 929.1,
+    "mean_brightness": 136.9
+   },
+   "correct": true,
+   "median_ms": 34.5
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 25.7,
+    "mean_brightness": 136.9
+   },
+   "correct": true,
+   "median_ms": 31.8
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 4.4,
+    "mean_brightness": 136.9
+   },
+   "correct": true,
+   "median_ms": 30.9
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 38.0,
+    "mean_brightness": 27.0
+   },
+   "correct": true,
+   "median_ms": 31.6
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 560.6,
+    "mean_brightness": 245.5
+   },
+   "correct": true,
+   "median_ms": 32.0
+  },
+  {
+   "photo": "crabgrass/wide.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 400,
+    "short_side": 400,
+    "laplacian_variance": 254.9,
+    "mean_brightness": 136.9
+   },
+   "correct": true,
+   "median_ms": 8.6
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 563.8,
+    "mean_brightness": 102.4
+   },
+   "correct": true,
+   "median_ms": 33.6
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 12.9,
+    "mean_brightness": 102.4
+   },
+   "correct": true,
+   "median_ms": 31.1
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 3.9,
+    "mean_brightness": 102.4
+   },
+   "correct": true,
+   "median_ms": 30.7
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 23.3,
+    "mean_brightness": 20.1
+   },
+   "correct": true,
+   "median_ms": 31.1
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 256.9,
+    "mean_brightness": 205.4
+   },
+   "correct": false,
+   "median_ms": 32.9
+  },
+  {
+   "photo": "dollarweed/closeup.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 400,
+    "short_side": 400,
+    "laplacian_variance": 87.3,
+    "mean_brightness": 102.5
+   },
+   "correct": true,
+   "median_ms": 8.7
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 4639.7,
+    "mean_brightness": 109.2
+   },
+   "correct": true,
+   "median_ms": 37.7
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 29.2,
+    "mean_brightness": 109.2
+   },
+   "correct": true,
+   "median_ms": 31.6
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 4.2,
+    "mean_brightness": 109.2
+   },
+   "correct": true,
+   "median_ms": 30.1
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 185.4,
+    "mean_brightness": 21.5
+   },
+   "correct": true,
+   "median_ms": 32.3
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 7416.9,
+    "mean_brightness": 219.3
+   },
+   "correct": false,
+   "median_ms": 39.0
+  },
+  {
+   "photo": "dollarweed/wide.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 400,
+    "short_side": 400,
+    "laplacian_variance": 545.4,
+    "mean_brightness": 109.2
+   },
+   "correct": true,
+   "median_ms": 9.2
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 138.9,
+    "mean_brightness": 136.4
+   },
+   "correct": true,
+   "median_ms": 33.6
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 5.2,
+    "mean_brightness": 136.4
+   },
+   "correct": true,
+   "median_ms": 29.7
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 2.8,
+    "mean_brightness": 136.4
+   },
+   "correct": true,
+   "median_ms": 30.8
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 6.9,
+    "mean_brightness": 26.9
+   },
+   "correct": true,
+   "median_ms": 29.4
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 38.8,
+    "mean_brightness": 243.8
+   },
+   "correct": true,
+   "median_ms": 29.9
+  },
+  {
+   "photo": "florida_betony/closeup.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 400,
+    "short_side": 400,
+    "laplacian_variance": 27.0,
+    "mean_brightness": 136.4
+   },
+   "correct": true,
+   "median_ms": 8.1
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "original",
+   "expected": "pass",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 2493.9,
+    "mean_brightness": 108.1
+   },
+   "correct": true,
+   "median_ms": 35.6
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "blur_r3",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 44.7,
+    "mean_brightness": 108.1
+   },
+   "correct": true,
+   "median_ms": 31.6
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "blur_r6",
+   "expected": "fail sharpness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": false,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 5.2,
+    "mean_brightness": 108.1
+   },
+   "correct": true,
+   "median_ms": 30.4
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "dark_x0.2",
+   "expected": "fail brightness",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": false
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 100.3,
+    "mean_brightness": 21.2
+   },
+   "correct": true,
+   "median_ms": 32.3
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "bright_x3",
+   "expected": "fail brightness",
+   "is_valid": true,
+   "checks": {
+    "format": true,
+    "size": true,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 1600,
+    "height": 1200,
+    "short_side": 1200,
+    "laplacian_variance": 2310.0,
+    "mean_brightness": 218.7
+   },
+   "correct": false,
+   "median_ms": 37.2
+  },
+  {
+   "photo": "florida_betony/wide.jpg",
+   "variant": "small_1/3",
+   "expected": "fail size",
+   "is_valid": false,
+   "checks": {
+    "format": true,
+    "size": false,
+    "sharpness": true,
+    "brightness": true
+   },
+   "metrics": {
+    "width": 533,
+    "height": 400,
+    "short_side": 400,
+    "laplacian_variance": 611.7,
+    "mean_brightness": 108.1
+   },
+   "correct": true,
+   "median_ms": 9.5
+  }
+ ]
+}
