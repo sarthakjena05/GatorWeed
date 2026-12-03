@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T18:06:57",
-  "git_commit": "82055a0+uncommitted",
-  "python": "3.12.10",
+  "generated_at": "2026-12-02T19:02:14",
+  "git_commit": "44f97e9",
+  "python": "3.12.6",
   "platform": "Windows-11-10.0.26300-SP0",
   "repeat": 50,
   "part_a": [
@@ -35,8 +35,8 @@
         "florida_betony": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.0456,
-      "time_ms_max": 0.1439,
+      "time_ms_median": 0.0685,
+      "time_ms_max": 0.1988,
       "pass": true
     },
     {
@@ -71,8 +71,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0921,
-      "time_ms_max": 0.1681,
+      "time_ms_median": 0.1536,
+      "time_ms_max": 0.2005,
       "pass": true
     },
     {
@@ -105,8 +105,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0396,
-      "time_ms_max": 0.0947,
+      "time_ms_median": 0.067,
+      "time_ms_max": 0.079,
       "pass": true
     },
     {
@@ -141,8 +141,8 @@
         "florida_betony": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0876,
-      "time_ms_max": 0.176,
+      "time_ms_median": 0.1462,
+      "time_ms_max": 0.1617,
       "pass": true
     },
     {
@@ -177,8 +177,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0846,
-      "time_ms_max": 0.167,
+      "time_ms_median": 0.1469,
+      "time_ms_max": 0.1614,
       "pass": true
     },
     {
@@ -214,8 +214,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.1332,
-      "time_ms_max": 0.1745,
+      "time_ms_median": 0.23,
+      "time_ms_max": 0.2512,
       "pass": true
     },
     {
@@ -248,8 +248,8 @@
         "florida_betony": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.0385,
-      "time_ms_max": 0.0461,
+      "time_ms_median": 0.0671,
+      "time_ms_max": 0.0777,
       "pass": true
     },
     {
@@ -284,8 +284,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0454,
-      "time_ms_max": 0.0586,
+      "time_ms_median": 0.0771,
+      "time_ms_max": 0.0903,
       "pass": true
     },
     {
@@ -320,8 +320,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.047,
-      "time_ms_max": 0.0546,
+      "time_ms_median": 0.0804,
+      "time_ms_max": 0.0994,
       "pass": true
     },
     {
@@ -356,8 +356,8 @@
         "florida_betony": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.044,
-      "time_ms_max": 0.0581,
+      "time_ms_median": 0.0748,
+      "time_ms_max": 0.0865,
       "pass": true
     },
     {
@@ -387,8 +387,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0421,
-      "time_ms_max": 0.0492,
+      "time_ms_median": 0.0726,
+      "time_ms_max": 0.0839,
       "pass": true
     },
     {
@@ -416,8 +416,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0839,
-      "time_ms_max": 0.1001,
+      "time_ms_median": 0.1467,
+      "time_ms_max": 0.1756,
       "pass": true
     },
     {
@@ -448,8 +448,8 @@
         "dollarweed": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.1065,
-      "time_ms_max": 0.1653,
+      "time_ms_median": 0.1832,
+      "time_ms_max": 0.2116,
       "pass": true
     },
     {
@@ -481,8 +481,8 @@
         "dollarweed": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.161,
-      "time_ms_max": 0.2127,
+      "time_ms_median": 0.2765,
+      "time_ms_max": 0.4576,
       "pass": true
     },
     {
@@ -513,8 +513,8 @@
         "dollarweed": 0.0,
         "chamberbitter": 0.0
       },
-      "time_ms_median": 0.0472,
-      "time_ms_max": 0.0578,
+      "time_ms_median": 0.0796,
+      "time_ms_max": 0.0908,
       "pass": true
     },
     {
@@ -540,8 +540,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.0369,
-      "time_ms_max": 0.0787,
+      "time_ms_median": 0.065,
+      "time_ms_max": 0.0774,
       "pass": true
     },
     {
@@ -571,8 +571,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.1196,
-      "time_ms_max": 0.194,
+      "time_ms_median": 0.2035,
+      "time_ms_max": 0.2268,
       "pass": true
     },
     {
@@ -605,8 +605,8 @@
         "chamberbitter": 0.0,
         "crabgrass": 0.0
       },
-      "time_ms_median": 0.1289,
-      "time_ms_max": 0.2493,
+      "time_ms_median": 0.2206,
+      "time_ms_max": 0.2775,
       "pass": true
     },
     {
@@ -634,8 +634,8 @@
         "R1"
       ],
       "candidate_cfs": {},
-      "time_ms_median": 0.0174,
-      "time_ms_max": 0.065,
+      "time_ms_median": 0.0284,
+      "time_ms_max": 0.0482,
       "pass": true
     },
     {
@@ -663,8 +663,8 @@
         "R1"
       ],
       "candidate_cfs": {},
-      "time_ms_median": 0.0166,
-      "time_ms_max": 0.022,
+      "time_ms_median": 0.0285,
+      "time_ms_max": 0.0345,
       "pass": true
     },
     {
@@ -692,8 +692,8 @@
         "R2"
       ],
       "candidate_cfs": {},
-      "time_ms_median": 0.0166,
-      "time_ms_max": 0.0265,
+      "time_ms_median": 0.0292,
+      "time_ms_max": 0.1279,
       "pass": true
     },
     {
@@ -721,8 +721,8 @@
         "R2"
       ],
       "candidate_cfs": {},
-      "time_ms_median": 0.018,
-      "time_ms_max": 0.0343,
+      "time_ms_median": 0.0307,
+      "time_ms_max": 0.0437,
       "pass": true
     },
     {
@@ -750,14 +750,58 @@
         "R3"
       ],
       "candidate_cfs": {},
-      "time_ms_median": 0.0176,
-      "time_ms_max": 0.0432,
+      "time_ms_median": 0.0289,
+      "time_ms_max": 0.0414,
       "pass": true
     }
   ],
   "part_b": {
-    "status": "skipped",
-    "reason": "PhotoChecker not implemented on this branch (feature/multimedia-ui not merged)"
+    "status": "ran",
+    "images": "synthetic random-texture JPEGs generated in code",
+    "cases": [
+      {
+        "id": "E1",
+        "description": "good synthetic photos",
+        "expected_valid": true,
+        "actual_valid": true,
+        "photo_rules": [],
+        "time_ms": 144.53,
+        "pass": true
+      },
+      {
+        "id": "E2",
+        "description": "blurred close-up",
+        "expected_valid": false,
+        "actual_valid": false,
+        "photo_rules": [
+          "R1"
+        ],
+        "time_ms": 132.3,
+        "pass": true
+      },
+      {
+        "id": "E3",
+        "description": "close-up 400x300",
+        "expected_valid": false,
+        "actual_valid": false,
+        "photo_rules": [
+          "R1"
+        ],
+        "time_ms": 75.68,
+        "pass": true
+      },
+      {
+        "id": "E4",
+        "description": "very dark wide",
+        "expected_valid": false,
+        "actual_valid": false,
+        "photo_rules": [
+          "R3"
+        ],
+        "time_ms": 108.02,
+        "pass": true
+      }
+    ]
   },
   "summary": {
     "part_a_total": 23,
